@@ -1,0 +1,193 @@
+.resume {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 64px 32px;
+}
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  padding-bottom: 32px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 16px;
+  color: var(--ink);
+  font-size: clamp(40px, 7vw, 58px);
+  letter-spacing: -0.05em;
+}
+
+.summary {
+  max-width: 550px;
+  margin-bottom: 0;
+  line-height: 1.65;
+}
+
+.contact {
+  display: grid;
+  gap: 8px;
+  min-width: max-content;
+  padding-top: 24px;
+  font-size: 14px;
+  font-style: normal;
+  text-align: right;
+}
+
+.contact a,
+.projects a {
+  color: inherit;
+}
+
+.section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section > h2 {
+  margin-bottom: 22px;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.job + .job {
+  margin-top: 28px;
+}
+
+.job-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+h3 {
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.company,
+.dates {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+.company {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.company span {
+  color: var(--accent);
+}
+
+.dates {
+  flex: 0 0 auto;
+  color: var(--muted);
+}
+
+ul {
+  margin: 14px 0 0;
+  padding-left: 20px;
+}
+
+li {
+  padding-left: 4px;
+  line-height: 1.6;
+}
+
+li + li {
+  margin-top: 5px;
+}
+
+.skills {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
+}
+
+.skill dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skill dd {
+  margin: 0;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.projects p,
+.projects ul {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.projects ul {
+  margin-top: 10px;
+}
+
+.education {
+  border-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .resume {
+    padding: 36px 20px;
+  }
+
+  .intro {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .contact {
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .job-heading {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .skill {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
