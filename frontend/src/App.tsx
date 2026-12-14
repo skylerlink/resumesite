@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { NavLink, Route, Routes } from 'react-router'
 import './App.css'
 
 const experience = [
@@ -48,7 +51,7 @@ const skills = [
   ['Databases', 'PostgreSQL, MySQL, H2'],
 ]
 
-function App() {
+function ResumePage() {
   return (
     <main className="resume">
       <header className="intro" id="top">
@@ -56,7 +59,7 @@ function App() {
           <p className="eyebrow">Software Engineer</p>
           <h1>Skyler Link</h1>
           <p className="summary">
-            Adaptive Full-Stack Software Engineer with 4+ years of experience
+            Adaptive Full-Stack Software Engineer with years of experience
             building highly available enterprise web applications. Proficient
             in Java (Spring Boot) and React, with a strong background in Agile
             CI/CD deployments and containerized environments.
@@ -87,7 +90,7 @@ function App() {
         ))}
       </section>
 
-      <section className="section">
+      <section className="section" id="skills">
         <h2>Technical Skills</h2>
         <dl className="skills">
           {skills.map(([category, items]) => (
@@ -99,7 +102,7 @@ function App() {
         </dl>
       </section>
 
-      <section className="section">
+      <section className="section" id="projects">
         <h2>Technical Projects</h2>
         <div className="projects">
           <article>
@@ -124,7 +127,7 @@ function App() {
         </div>
       </section>
 
-      <section className="section education">
+      <section className="section education" id="education">
         <h2>Education</h2>
         <div className="job-heading">
           <div>
@@ -135,6 +138,98 @@ function App() {
         </div>
       </section>
     </main>
+  )
+}
+
+function LinksPage() {
+  return (
+    <main className="resume links-page">
+      <section className="section">
+        <div className="links-heading">
+          <h1>LINKS</h1>
+          <p>Find me online.</p>
+        </div>
+        <div className="link-list">
+          <a href="https://github.com/skylerlink/" target="_blank" rel="noreferrer">
+            GitHub <span>github.com/skylerlink</span>
+          </a>
+          <a href="https://www.linkedin.com/in/skylerlink" target="_blank" rel="noreferrer">
+            LinkedIn <span>linkedin.com/in/skylerlink</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  )
+}
+
+function App() {
+  const [navOpen, setNavOpen] = useState(false)
+
+  return (
+    <div className="app-shell">
+      <aside
+        className={`sidebar${navOpen ? ' sidebar-open' : ''}`}
+        aria-hidden={!navOpen}
+        inert={!navOpen}
+      >
+        <div className="sidebar-heading">
+          <span>Navigation</span>
+          <button
+            className="sidebar-close"
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={() => setNavOpen(false)}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <nav aria-label="Main navigation">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={() => setNavOpen(false)}
+          >
+            Resume
+          </NavLink>
+          <NavLink
+            to="/links"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={() => setNavOpen(false)}
+          >
+            Links
+          </NavLink>
+        </nav>
+      </aside>
+      {navOpen && (
+        <button
+          className="sidebar-backdrop"
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setNavOpen(false)}
+        />
+      )}
+      <div className="page">
+        <header className="toolbar">
+          <button
+            className="menu-button"
+            type="button"
+            aria-label={navOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={navOpen}
+            onClick={() => setNavOpen(!navOpen)}
+          >
+            {navOpen
+              ? <X size={22} aria-hidden="true" />
+              : <Menu size={22} aria-hidden="true" />}
+          </button>
+        </header>
+        <Routes>
+          <Route path="/" element={<ResumePage />} />
+          <Route path="/links" element={<LinksPage />} />
+          <Route path="*" element={<ResumePage />} />
+        </Routes>
+      </div>
+    </div>
   )
 }
 
