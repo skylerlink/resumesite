@@ -2,7 +2,7 @@
 
 ## About
 
-A small web application built to demonstrate full-stack web development skills. The backend uses Java 21, Spring Boot, and Maven; the frontend uses React, TypeScript, and Vite.
+A small web application built to demonstrate full-stack web development skills. The backend uses Java 21, Spring Boot, and Maven; the frontend uses React, TypeScript, and Vite. The backend is currently not used, in the near-future I'll add some endpoint CRUD functionality and database integration.
 
 ## Resume
 
