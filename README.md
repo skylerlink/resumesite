@@ -9,7 +9,7 @@ A small web application built to demonstrate full-stack web development skills. 
 ### Skyler Link
 
 Software Engineer · Columbus, Ohio  
-[skylerlink96@gmail.com](mailto:skylerlink96@gmail.com) · (614) 558-3637
+[skylerlink96@gmail.com](mailto:skylerlink96@gmail.com) · (614) 558-3637 · [LinkedIn](https://www.linkedin.com/in/skylerlink)
 
 Full-stack software engineer with 4+ years of experience building enterprise web applications. Experienced with Java and Spring Boot, React, CI/CD, and containerized environments.
 
@@ -47,6 +47,7 @@ Full-stack software engineer with 4+ years of experience building enterprise web
 
 ### Projects
 
+- **ResumeSite:** This full-stack resume website, built with Java, Spring Boot, Maven, React, TypeScript, and Vite.
 - **GitHub projects:** [github.com/skylerlink](https://github.com/skylerlink/) — TextWordle (Python), interview-app (Java and JavaScript), and OLISApp (Java and H2).
 - **Personal homelab:** Runs Docker containers on Ubuntu Linux servers; documents setups, deploys automation with Bash and YAML, and writes REST API data-extraction scripts.
 

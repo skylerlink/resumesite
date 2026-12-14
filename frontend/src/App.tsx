@@ -112,6 +112,7 @@ function ResumePage() {
               <li><strong>TextWordle</strong> — Text-based version of Wordle written in Python.</li>
               <li><strong>interview-app</strong> — Java and JavaScript project for a Vargo Solutions interview.</li>
               <li><strong>OLISApp</strong> — Java web application with an H2 database built for an interview.</li>
+              <li><strong>ResumeSite</strong> — Full-stack resume website built with Java, Spring Boot, Maven, React, TypeScript, and Vite.</li>
             </ul>
           </article>
           <article>
