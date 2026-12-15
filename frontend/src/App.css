@@ -1,5 +1,7 @@
 .app-shell {
   min-height: 100vh;
+  background: var(--page);
+  color: var(--muted);
 }
 
 .page {
@@ -14,11 +16,13 @@
   align-items: center;
   height: 64px;
   padding: 0 32px;
-  background: #fff;
+  justify-content: space-between;
+  background: var(--surface);
 }
 
 .menu-button,
-.sidebar-close {
+.sidebar-close,
+.theme-button {
   display: grid;
   place-items: center;
   width: 42px;
@@ -32,9 +36,10 @@
 }
 
 .menu-button:hover,
-.sidebar-close:hover {
+.sidebar-close:hover,
+.theme-button:hover {
   color: var(--accent);
-  background: #eaf1f4;
+  background: var(--surface-hover);
 }
 
 .sidebar {
@@ -43,8 +48,8 @@
   inset: 0 auto 0 0;
   width: min(280px, 85vw);
   padding: 20px 16px;
-  background: #fff;
-  box-shadow: 8px 0 30px rgb(23 39 48 / 12%);
+  background: var(--surface);
+  box-shadow: 8px 0 30px rgb(0 0 0 / 24%);
   transform: translateX(-105%);
   transition: transform 180ms ease;
 }
@@ -83,7 +88,7 @@
 .nav-link:hover,
 .nav-link.active {
   color: var(--accent);
-  background: #eaf1f4;
+  background: var(--surface-hover);
 }
 
 .sidebar-backdrop {
@@ -109,8 +114,8 @@
   padding: 30px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 18px rgb(32 45 52 / 5%);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .eyebrow {
@@ -162,8 +167,8 @@ h1 {
   padding: 26px 30px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 18px rgb(32 45 52 / 5%);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .section > h2 {
