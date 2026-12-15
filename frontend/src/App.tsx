@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
 import { NavLink, Route, Routes } from 'react-router'
 import './App.css'
 
@@ -165,9 +165,18 @@ function LinksPage() {
 
 function App() {
   const [navOpen, setNavOpen] = useState(false)
+  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
+    localStorage.getItem('theme') === 'light' ? 'light' : 'dark',
+  )
+
+  function toggleTheme() {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
+    localStorage.setItem('theme', nextTheme)
+    setTheme(nextTheme)
+  }
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
       <aside
         className={`sidebar${navOpen ? ' sidebar-open' : ''}`}
         aria-hidden={!navOpen}
@@ -222,6 +231,16 @@ function App() {
             {navOpen
               ? <X size={22} aria-hidden="true" />
               : <Menu size={22} aria-hidden="true" />}
+          </button>
+          <button
+            className="theme-button"
+            type="button"
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            onClick={toggleTheme}
+          >
+            {theme === 'dark'
+              ? <Sun size={20} aria-hidden="true" />
+              : <Moon size={20} aria-hidden="true" />}
           </button>
         </header>
         <Routes>
