@@ -2,9 +2,16 @@
 
 ## About
 
-A full-stack resume web application built with **Java 21, Spring Boot, Spring Data JPA, PostgreSQL/H2, and Docker** on the backend, and **React, TypeScript, and Vite** on the frontend.
+A full-stack resume web application built to showcase end-to-end software engineering skills across frontend, backend, database persistence, and containerized self-hosting.
 
-Each section of the site fetches its data independently from the Spring Boot REST API:
+## Architecture
+
+- **Frontend:** React, TypeScript, and Vite hosted on **Cloudflare Pages**. Each resume section fetches its data independently from the backend API with per-section loading and retry handling.
+- **Backend:** Java 21, Spring Boot, and Spring Data JPA exposing RESTful endpoints with configurable CORS and Spring Boot Actuator health monitoring.
+- **Database:** PostgreSQL in production (with H2 for automated tests and lightweight runs), backed by JPA entities and an idempotent startup data seeder.
+- **Infrastructure:** Containerized with a multi-stage Docker build and Docker Compose, self-hosted on a personal Linux home server and exposed via Cloudflare (`resumesite-data.skylerlink.com`).
+
+### API Endpoints
 
 | Endpoint | Section |
 | --- | --- |
@@ -14,49 +21,7 @@ Each section of the site fetches its data independently from the Spring Boot RES
 | `GET /api/projects` | Technical projects and homelab |
 | `GET /api/education` | Education history |
 | `GET /api/links` | Social links (`/links` page) |
-| `GET /actuator/health` | Container healthcheck endpoint |
-
-## Local Development
-
-1. **Start the backend** (uses an auto-seeded in-memory H2 database by default on port `8081`):
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-2. **Start the frontend** (Vite proxies `/api` requests to `http://localhost:8081`):
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-
-## Deploying Backend on a Home Server (Docker)
-
-1. Copy `.env.example` to `.env` and set a strong `POSTGRES_PASSWORD` (and adjust `CORS_ALLOWED_ORIGINS` if needed):
-   ```bash
-   cp .env.example .env
-   ```
-2. Build and start PostgreSQL + the Spring Boot API container:
-   ```bash
-   docker compose up -d --build
-   ```
-3. Verify the API is healthy:
-   ```bash
-   curl http://localhost:8081/actuator/health
-   curl http://localhost:8081/api/profile
-   ```
-   On first startup, `ResumeDataSeeder` populates PostgreSQL automatically (idempotently, so subsequent restarts preserve your database changes).
-
-## Connecting Cloudflare Pages + `resumesite-data.skylerlink.com`
-
-1. **Expose the backend over HTTPS at `https://resumesite-data.skylerlink.com`**:
-   - **Recommended — Cloudflare Tunnel (`cloudflared`)**: Route `resumesite-data.skylerlink.com` directly to `http://localhost:8081` (or `http://resumesite-backend:8081` on the same Docker network). No router port forwarding, automatic HTTPS, and your home IP stays hidden.
-   - **Alternative — DNS A/AAAA + Reverse Proxy**: Point a proxied Cloudflare DNS record for `resumesite-data.skylerlink.com` at your home IP and terminate TLS with Caddy/Nginx/Traefik forwarding to port `8081`.
-2. **Point Cloudflare Pages to the backend**:
-   - In your Cloudflare Pages project settings → **Settings → Environment variables**, add:
-     ```
-     VITE_API_BASE_URL=https://resumesite-data.skylerlink.com
-     ```
-   - Trigger a new Cloudflare Pages deployment so Vite bakes the API URL into the build.
+| `GET /actuator/health` | Service healthcheck |
 
 ## Resume
 
