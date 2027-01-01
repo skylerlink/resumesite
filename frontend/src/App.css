@@ -299,6 +299,71 @@ li + li {
   font-weight: 400;
 }
 
+.intro-loading {
+  width: 100%;
+}
+
+.section-status {
+  display: grid;
+  gap: 10px;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-line-short {
+  width: 35%;
+}
+
+.skeleton-line-medium {
+  width: 68%;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.section-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.section-error p {
+  margin: 0;
+}
+
+.retry-button {
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background: var(--surface-hover);
+}
+
 @media (max-width: 640px) {
   .toolbar {
     height: 56px;

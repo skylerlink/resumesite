@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.idea
+.vscode
+frontend
+target
+.env
+*.md
+docker-compose.yml
