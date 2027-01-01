@@ -2,7 +2,26 @@
 
 ## About
 
-A small web application built to demonstrate full-stack web development skills. The backend uses Java 21, Spring Boot, and Maven; the frontend uses React, TypeScript, and Vite. The backend is currently not used, in the near-future I'll add some endpoint CRUD functionality and database integration.
+A full-stack resume web application built to showcase end-to-end software engineering skills across frontend, backend, database persistence, and containerized self-hosting.
+
+## Architecture
+
+- **Frontend:** React, TypeScript, and Vite hosted on **Cloudflare Pages**. Each resume section fetches its data independently from the backend API with per-section loading and retry handling.
+- **Backend:** Java 21, Spring Boot, and Spring Data JPA exposing RESTful endpoints with configurable CORS and Spring Boot Actuator health monitoring.
+- **Database:** PostgreSQL in production (with H2 for automated tests and lightweight runs), backed by JPA entities and an idempotent startup data seeder.
+- **Infrastructure:** Containerized with a multi-stage Docker build and Docker Compose, self-hosted on a personal Linux home server and exposed via Cloudflare (`resumesite-data.skylerlink.com`).
+
+### API Endpoints
+
+| Endpoint | Section |
+| --- | --- |
+| `GET /api/profile` | Header, summary, and contact info |
+| `GET /api/experience` | Work experience and bullet points |
+| `GET /api/skills` | Technical skill categories |
+| `GET /api/projects` | Technical projects and homelab |
+| `GET /api/education` | Education history |
+| `GET /api/links` | Social links (`/links` page) |
+| `GET /actuator/health` | Service healthcheck |
 
 ## Resume
 

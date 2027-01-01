@@ -1,81 +1,74 @@
 import { useState } from 'react'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { NavLink, Route, Routes } from 'react-router'
+import { resumeApi } from './api/resumeApi'
+import { useApiResource } from './hooks/useApiResource'
 import './App.css'
 
-const experience = [
-  {
-    company: 'JPMorganChase',
-    location: 'Polaris, OH',
-    role: 'Software Engineer',
-    dates: 'Oct. 2025 – Present',
-    bullets: [
-      'Engineered and maintained enterprise workflow applications using Groovy and React, automating core business processes and ensuring high availability across sprint cycles.',
-      'Architected scalable frontend and backend solutions utilizing Java, TypeScript, and PostgreSQL, adhering to strict enterprise security and documentation standards.',
-      'Used Jira for documentation and GitHub for version control.',
-      'Applied DevOps practices with Jenkins/Jules CI/CD, AWS, and Kubernetes container management.',
-      'Additional technologies: JSON, Camunda 7, Grafana, Spock, PostgreSQL, Ignite cache, and H2.',
-    ],
-  },
-  {
-    company: 'Vargo Solutions',
-    location: 'Dublin, OH',
-    role: 'Software Engineer',
-    dates: 'Mar. 2022 – Oct. 2025',
-    bullets: [
-      'Developed and maintained RESTful web applications in an Agile environment.',
-      'Engineered clean, efficient, and well-documented solutions in Java, HTML, CSS, and JavaScript.',
-      'Used Jira for documentation and Gitea for version control.',
-      'Debugged and troubleshot issues across browsers and devices.',
-      'Additional technologies: Handlebars, Lombok, MUI, Recharts, Thymeleaf, SCSS, Ajax, VS Code, IntelliJ IDEA, Git, NPM, and Node.js.',
-    ],
-  },
-  {
-    company: 'Chipotle Mexican Grill',
-    location: 'Columbus, OH',
-    role: 'IT Help Desk Analyst',
-    dates: 'Aug. 2020 – Feb. 2022',
-    bullets: [
-      'Operated as the first point of contact for restaurant and corporate technology needs.',
-      'Worked with store managers and corporate users to resolve store network issues.',
-      'Partnered with ISP technicians and internal teams to resolve network errors.',
-      'Technologies: ServiceNow, CloudGenix SD-WAN, Cisco switches, Cradlepoint WWAN devices, and WAPs.',
-    ],
-  },
-]
+function SectionLoading({ lines = 3 }: { lines?: number }) {
+  return (
+    <div className="section-status" role="status" aria-live="polite" aria-label="Loading section">
+      {Array.from({ length: lines }).map((_, index) => (
+        <div
+          key={index}
+          className={`skeleton-line${index === 0 ? ' skeleton-line-short' : ''}${index === lines - 1 ? ' skeleton-line-medium' : ''}`}
+        />
+      ))}
+    </div>
+  )
+}
 
-const skills = [
-  ['Languages', 'Java, JavaScript, TypeScript, HTML/CSS, Python, Bash'],
-  ['Frameworks', 'Spring Boot, React, MUI, Camunda 7'],
-  ['Infrastructure & Tools', 'AWS, Kubernetes, Docker, Jenkins/Jules, Git/GitHub, Jira'],
-  ['Databases', 'PostgreSQL, MySQL, H2'],
-]
+function SectionError({ section, onRetry }: { section: string; onRetry: () => void }) {
+  return (
+    <div className="section-error" role="alert">
+      <p>Unable to load {section} right now.</p>
+      <button type="button" className="retry-button" onClick={onRetry}>
+        Retry
+      </button>
+    </div>
+  )
+}
 
 function ResumePage() {
+  const profile = useApiResource(resumeApi.getProfile)
+  const experience = useApiResource(resumeApi.getExperience)
+  const skills = useApiResource(resumeApi.getSkills)
+  const projects = useApiResource(resumeApi.getProjects)
+  const education = useApiResource(resumeApi.getEducation)
+
   return (
     <main className="resume">
       <header className="intro" id="top">
-        <div>
-          <p className="eyebrow">Software Engineer</p>
-          <h1>Skyler Link</h1>
-          <p className="summary">
-            Adaptive Full-Stack Software Engineer with years of experience
-            building highly available enterprise web applications. Proficient
-            in Java (Spring Boot) and React, with a strong background in Agile
-            CI/CD deployments and containerized environments.
-          </p>
-        </div>
-        <address className="contact">
-          <a href="tel:+16145583637">(614) 558-3637</a>
-          <a href="mailto:skylerlink96@gmail.com">skylerlink96@gmail.com</a>
-          <span>Columbus, Ohio</span>
-        </address>
+        {profile.loading && (
+          <div className="intro-loading">
+            <SectionLoading lines={4} />
+          </div>
+        )}
+        {profile.error && (
+          <SectionError section="profile" onRetry={profile.retry} />
+        )}
+        {profile.data && (
+          <>
+            <div>
+              <p className="eyebrow">{profile.data.eyebrow}</p>
+              <h1>{profile.data.name}</h1>
+              <p className="summary">{profile.data.summary}</p>
+            </div>
+            <address className="contact">
+              <a href={profile.data.phoneHref}>{profile.data.phoneDisplay}</a>
+              <a href={`mailto:${profile.data.email}`}>{profile.data.email}</a>
+              <span>{profile.data.location}</span>
+            </address>
+          </>
+        )}
       </header>
 
       <section className="section" id="experience">
         <h2>Experience</h2>
-        {experience.map((job) => (
-          <article className="job" key={job.company}>
+        {experience.loading && <SectionLoading lines={5} />}
+        {experience.error && <SectionError section="experience" onRetry={experience.retry} />}
+        {experience.data?.map((job) => (
+          <article className="job" key={job.id}>
             <div className="job-heading">
               <div>
                 <h3>{job.role}</h3>
@@ -84,7 +77,7 @@ function ResumePage() {
               <p className="dates">{job.dates}</p>
             </div>
             <ul>
-              {job.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+              {job.bullets.map((bullet, index) => <li key={`${job.id}-${index}`}>{bullet}</li>)}
             </ul>
           </article>
         ))}
@@ -92,57 +85,69 @@ function ResumePage() {
 
       <section className="section" id="skills">
         <h2>Technical Skills</h2>
-        <dl className="skills">
-          {skills.map(([category, items]) => (
-            <div className="skill" key={category}>
-              <dt>{category}</dt>
-              <dd>{items}</dd>
-            </div>
-          ))}
-        </dl>
+        {skills.loading && <SectionLoading lines={4} />}
+        {skills.error && <SectionError section="technical skills" onRetry={skills.retry} />}
+        {skills.data && (
+          <dl className="skills">
+            {skills.data.map((skill) => (
+              <div className="skill" key={skill.id}>
+                <dt>{skill.category}</dt>
+                <dd>{skill.items}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </section>
 
       <section className="section" id="projects">
         <h2>Technical Projects</h2>
-        <div className="projects">
-          <article>
-            <h3>GitHub Projects</h3>
-            <p><a href="https://github.com/skylerlink/">github.com/skylerlink</a></p>
-            <ul>
-              <li><strong>TextWordle</strong> — Text-based version of Wordle written in Python.</li>
-              <li><strong>interview-app</strong> — Java and JavaScript project for a Vargo Solutions interview.</li>
-              <li><strong>OLISApp</strong> — Java web application with an H2 database built for an interview.</li>
-              <li><strong>ResumeSite</strong> — Full-stack resume website built with Java, Spring Boot, Maven, React, TypeScript, and Vite.</li>
-            </ul>
-          </article>
-          <article>
-            <h3>Personal Homelab</h3>
-            <p>
-              Run Docker containers on Ubuntu Linux servers; document complex
-              setups, deploy automation with Bash and YAML, and write data
-              extraction scripts for REST APIs. Hands-on experience spans
-              coding, deployment, troubleshooting, and server, storage, and
-              networking hardware.
-            </p>
-          </article>
-        </div>
+        {projects.loading && <SectionLoading lines={4} />}
+        {projects.error && <SectionError section="technical projects" onRetry={projects.retry} />}
+        {projects.data && (
+          <div className="projects">
+            {projects.data.map((group) => (
+              <article key={group.id}>
+                <h3>{group.title}</h3>
+                {group.linkUrl && group.linkLabel && (
+                  <p><a href={group.linkUrl} target="_blank" rel="noreferrer">{group.linkLabel}</a></p>
+                )}
+                {group.description && <p>{group.description}</p>}
+                {group.items.length > 0 && (
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item.name}>
+                        <strong>{item.name}</strong> — {item.description}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="section education" id="education">
         <h2>Education</h2>
-        <div className="job-heading">
-          <div>
-            <h3>B.S. in Computer Science</h3>
-            <p className="company">Capital University <span>·</span> Bexley, Ohio</p>
+        {education.loading && <SectionLoading lines={2} />}
+        {education.error && <SectionError section="education" onRetry={education.retry} />}
+        {education.data?.map((entry) => (
+          <div className="job-heading" key={entry.id}>
+            <div>
+              <h3>{entry.degree}</h3>
+              <p className="company">{entry.school} <span>·</span> {entry.location}</p>
+            </div>
+            <p className="dates">{entry.dates}</p>
           </div>
-          <p className="dates">2014 – 2018</p>
-        </div>
+        ))}
       </section>
     </main>
   )
 }
 
 function LinksPage() {
+  const links = useApiResource(resumeApi.getLinks)
+
   return (
     <main className="resume links-page">
       <section className="section">
@@ -150,14 +155,17 @@ function LinksPage() {
           <h1>LINKS</h1>
           <p>Find me online.</p>
         </div>
-        <div className="link-list">
-          <a href="https://github.com/skylerlink/" target="_blank" rel="noreferrer">
-            GitHub <span>github.com/skylerlink</span>
-          </a>
-          <a href="https://www.linkedin.com/in/skylerlink" target="_blank" rel="noreferrer">
-            LinkedIn <span>linkedin.com/in/skylerlink</span>
-          </a>
-        </div>
+        {links.loading && <SectionLoading lines={2} />}
+        {links.error && <SectionError section="links" onRetry={links.retry} />}
+        {links.data && (
+          <div className="link-list">
+            {links.data.map((link) => (
+              <a key={link.id} href={link.url} target="_blank" rel="noreferrer">
+                {link.label} <span>{link.displayUrl}</span>
+              </a>
+            ))}
+          </div>
+        )}
       </section>
     </main>
   )
